@@ -393,7 +393,7 @@ Model.BeyAssembly = class {
         blade: new O({
             ScSp: [['Gimmickblade_Bone', 'rotation', 'y', Math.PI]], 
             HlNt: [['Base_Switch_Bone', 'position', 'y', -5.5]],
-            VnLc: [['Base_spring_open1', 'scale', 'x', 0.3562], ['Base_spring_open2', 'scale', 'x', 0.3562]]
+            VnLc: [['Head_Bone', 'position', 'y', 25.801638]]
         })
     }
 }
