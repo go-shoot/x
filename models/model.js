@@ -371,7 +371,7 @@ Model.BeyAssembly = class {
         if (!param) return this;
         mode = mode % (Model.BeyAssembly.robin[this.comp]?.find(abbr) ?? 2);
         param === true ?
-            this.Bey.replace(`bit${mode || ''}`, code, {abbr, li}).then(() => this.Bey.assemble()) :
+            this.Bey.replace(`${this.comp}${mode || ''}`, code, {abbr, li}).then(() => this.Bey.assemble()) :
         Array.isArray(param) ?
             param.forEach(([bone, prop, axis, value]) => Model.get.child(model, bone)[prop][axis] += (mode ? 1 : -1) * value) :
             this.#stackHeight += param[mode];
