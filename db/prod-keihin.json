@@ -14,6 +14,21 @@
         "ver":["スペシャル","Special"], "link":"https://beyblade.takaratomy.co.jp/beyblade-x/news/news261113.html", 
         "img":["https://beyblade.takaratomy.co.jp/beyblade-x/news/_image/news261113_bitGF.webp",200]
     },
+    "BBLD-06":{
+        "type":"m", "date":"2026-12", "note":"BBLD服裝同綑",
+        "ver":["BLUE-BBLD"], "link":"https://www.instagram.com/bbld_official/",
+        "img":["https://pbs.twimg.com/media/HZUlbQhasAEfSnR?format=png&name=large",95]
+    },
+    "BBLD-07":{
+        "type":"m", "date":"2026-12", "note":"BBLD服裝同綑",
+        "ver":["BROWN-BBLD"], "link":"https://www.instagram.com/bbld_official/",
+        "img":["https://pbs.twimg.com/media/HZUlbl_bwAA6Wwf?format=png&name=large",95]
+    },
+    "BBLD-08":{
+        "type":"m", "date":"2026-12", "note":"BBLD服裝同綑",
+        "ver":["GREY-BBLD"], "link":"https://www.instagram.com/bbld_official/",
+        "img":["https://pbs.twimg.com/media/HZUla6ebIAAEfF7?format=png&name=large",95]
+    },
     "BXC-21":{
         "type":"m", "date":"2026-10", "note":"コロコロ雜誌應募", 
         "ver":["メタルコート：ホワイト","Metal Coat: White"], "link":"https://corocoro-news.jp/news/402790/",
@@ -79,27 +94,27 @@
         "ver":["メタルコート：ブルー","Metal Coat: Blue"], "link":"https://lifetunes-mall.jp/shop/g/gR20250033/",
         "img":["https://corocoro-news.jp/wp-content/uploads/2025/05/f07d92190b453b7cb0b9d2ae5b80b03a.jpg",{"width":"95%","left":"45%"}]
     },
-    "BXG-?9_01":{
+    "BBLD-01":{
         "type":"m", "date":"2026-03", "note":"BBLD服裝同綑",
         "ver":["BLACK-BBLD"], "link":"https://www.instagram.com/bbld_official/",
         "img":["https://pbs.twimg.com/media/HNSGwQQb0AATsie?format=png&name=large",95]
     },
-    "BXG-?9_02":{
+    "BBLD-02":{
         "type":"m", "date":"2026-03", "note":"BBLD服裝同綑",
         "ver":["BLUE-BBLD"], "link":"https://www.instagram.com/bbld_official/",
         "img":["https://pbs.twimg.com/media/HNSGtuMbIAAzBKD?format=png&name=large",95]
     },
-    "BXG-?9_03":{
+    "BBLD-03":{
         "type":"m", "date":"2026-03", "note":"BBLD服裝同綑",
         "ver":["PINK-BBLD"], "link":"https://www.instagram.com/bbld_official/",
         "img":["https://pbs.twimg.com/media/HPbP9BvbgAAp8fu?format=png&name=large",95]
     },
-    "BXG-?9_04":{
+    "BBLD-04":{
         "type":"m", "date":"2026-03", "note":"BBLD服裝同綑",
         "ver":["GREEN-BBLD"], "link":"https://www.instagram.com/bbld_official/",
         "img":["https://pbs.twimg.com/media/HPbP9B_bMAABH6V?format=png&name=large",95]
     },
-    "BXG-?9_05":{
+    "BBLD-05":{
         "type":"m", "date":"2026-03", "note":"BBLD服裝同綑",
         "ver":["ORANGE-BBLD"], "link":"https://www.instagram.com/bbld_official/",
         "img":["https://pbs.twimg.com/media/HPbP9BsaEAArEbr?format=png&name=large",95]
