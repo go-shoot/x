@@ -2,13 +2,25 @@
   "part-bit":          "2026/11/21 00:40:00",
   "prod-beys":         "2026/12/12 15:25:00",
   "prod-keihin":       "2026/12/12 15:25:00",
-  "part-blade":        "2026/12/10 15:50:00",
+  "part-blade":        "2026/12/12 15:50:00",
   "part-blade-collab": "2026/11/12 23:03:00",
   "part-blade-divided":"2026/11/10 22:08:00",
   "part-ratchet":      "2026/11/05 22:30:00",
   "prod-gear":         "2026/11/13 21:07:00",
   "meta":              "2026/09/22 16:23:00",
   "news": {
+"2026-12-23":[{
+    "code":"BXG-?? booster","bey":"MtDg 3-70 J","ver":["メタルコート:オレンジ","Metal Coat: Orange"],
+    "desc":["App新購物品（會員優先）"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+},
+{
+    "code":"BXG-?? booster","name":["サイクロプスアイ7-55FB","Cyclops Eye 7-55FB"],"type":"sta",
+    "ver":["メタルコート:グリーン","Metal Coat: Green"],
+    "desc":["App新購物品"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+},{
+    "code":"BXG-?? tool","name":["ストリングランチャー","String Launcher"],"ver":["ホワイト×ゴールド","White × Gold"],
+    "desc":["App新購物品（會員優先）"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+}],
 "2026-12-26":[{
     "code":"UX-22 starter","name":["バニッシュルシファーWW","Vanish Lucifer WW"],
     "type":"def",
@@ -22,9 +34,11 @@
     "desc":["金屬向下及外延伸，提高安定性"]
 },{
     "code":"BXG-64 starter","bey":"Bh.Bl.B.K 1-50 I","ver":["メタルコート:ブラック","Metal Coat: Black"],
-    "imgs":[],    
-    "desc":[]
+    "imgs":[]
 
+}],"2027-01-15":[{
+    "code":"BXC-?? booster","type":"bal","name":["ホークハリケーンIJ7-70GP","Hawk Hurricane IJ7-70GP"],
+    "desc":["コロコロ雜誌全員service應募品"],"img":["https://i.imgur.com/PF65grP.jpeg"]
 }],"2027-01":[{
     "code":"UX-23 booster"
 }],"2027-02":[{
