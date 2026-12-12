@@ -154,12 +154,12 @@
         "ver":["レッド","Red"], "link":"https://www.cs.furyu.jp/beyblade2025/",
         "img":["https://pbs.twimg.com/media/Gq9VsAaaAAcQkI4?format=jpg&name=large",100]
     },
-    "BXG-39_01":{
+    "BXG-39_02":{
         "type":"d", "date":"2025-10", "note":"DMMくじLast Chance賞", 
         "ver":["メタルコート：バイオレット","Metal Coat: Violet"], "link":"https://scratch.dmm.com/s3/dmmkuji_long_img/FUQSww6SpjwWNQJ5XcMisya7uu3pvDxk26JkdJ2Y.jpeg",
         "img":["https://scratch.dmm.com/s3/dmmkuji_double_long_img/16/qcnjiLiMCt5LfHJ7cNY3iSbEaT295DHtBecaOTFG.jpeg",{"width":"360%","left":"-20%","top":"43%"}]
     },
-    "BXG-39_02":{
+    "BXG-39_01":{
         "type":"d", "date":"2025-10", "note":"DMMくじA賞", 
         "link":"https://scratch.dmm.com/s3/dmmkuji_long_img/FUQSww6SpjwWNQJ5XcMisya7uu3pvDxk26JkdJ2Y.jpeg",
         "img":["https://scratch.dmm.com/s3/dmmkuji_double_long_img/16/qcnjiLiMCt5LfHJ7cNY3iSbEaT295DHtBecaOTFG.jpeg",{"width":"365%","left":"120%","top":"43%"}]
