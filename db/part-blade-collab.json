@@ -12,19 +12,6 @@
         "desc": "(HN tent.)",
         "attr": ["def","right","UX","fused"]
     },
-    "CyEy": {
-        "group": "hasbro",
-        "names": {
-            "jap": "サイクロプスアイ",
-            "eng": "CyclopsEye",
-            "hasbro": "Glare Cyclops",
-            "chi": "",
-            "aka": "獨眼"
-        },
-        "stat": ["34+",490],
-        "desc": "(7-55FB tent.)",
-        "attr": ["sta","right","BX","expand"]
-    },
     "CrCl": {
         "group": "hasbro",
         "names": {
