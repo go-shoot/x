@@ -1,25 +1,25 @@
 {
   "part-bit":          "2026/11/21 00:40:00",
-  "prod-beys":         "2026/12/12 15:25:00",
+  "prod-beys":         "2026/12/15 11:42:00",
+  "part-blade-collab": "2026/12/15 11:42:00",
+  "part-blade-divided":"2026/12/15 11:42:00",
+  "part-blade":        "2026/12/15 11:42:00",
+  "prod-gear":         "2026/12/15 11:42:00",
   "prod-keihin":       "2026/12/12 15:25:00",
-  "part-blade":        "2026/12/12 15:50:00",
-  "part-blade-collab": "2026/11/12 23:03:00",
-  "part-blade-divided":"2026/11/10 22:08:00",
   "part-ratchet":      "2026/11/05 22:30:00",
-  "prod-gear":         "2026/11/13 21:07:00",
   "meta":              "2026/09/22 16:23:00",
   "news": {
 "2026-12-23":[{
-    "code":"BXG-?? booster","bey":"MtDg 3-70 J","ver":["メタルコート:オレンジ","Metal Coat: Orange"],
-    "desc":["App新購物品（會員優先）"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+    "code":"BXG-76 booster","bey":"MtDg 3-70 J","ver":["メタルコート:オレンジ","Metal Coat: Orange"],
+    "desc":["App新購物品（會員優先）"],"imgs":[]
 },
 {
-    "code":"BXG-?? booster","name":["サイクロプスアイ7-55FB","Cyclops Eye 7-55FB"],"type":"sta",
+    "code":"BXG-72 booster","name":["サイクロプスアイ7-55FB","Cyclops Eye 7-55FB"],"type":"sta",
     "ver":["メタルコート:グリーン","Metal Coat: Green"],
-    "desc":["App新購物品"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+    "desc":["App新購物品"],"imgs":[]
 },{
-    "code":"BXG-?? tool","name":["ストリングランチャー","String Launcher"],"ver":["ホワイト×ゴールド","White × Gold"],
-    "desc":["App新購物品（會員優先）"],"imgs":["https://i.imgur.com/7lUylto.jpeg"]
+    "code":"BXG-84 tool","name":["ストリングランチャー","String Launcher"],"ver":["ホワイト×ゴールド","White × Gold"],
+    "desc":["App新購物品（會員優先）"],"imgs":[]
 }],
 "2026-12-26":[{
     "code":"UX-22 starter","name":["バニッシュルシファーWW","Vanish Lucifer WW"],

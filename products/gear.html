@@ -59,7 +59,7 @@ Q('nav form').append(Filter);
 
 class Group {
     constructor({eng, jap, desc, colors: items}) {
-        let img = new Board(items[1] || items[0]).Q('img');
+        let img = new Board(items[0]).Q('img');
         this.details = E('details', [
             E('summary', [
                 E('h3', `${jap}${String.fromCharCode(10)}${eng}`),
