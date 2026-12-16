@@ -229,7 +229,6 @@
             font-size: 1.6em; font-style: italic;
 
             &:has(sup) {margin-right: .35em;}
-            dl:has(div:nth-child(4) small) div:nth-child(n+3) & {letter-spacing: -.05em;}
         }
     }
     div:nth-child(1) {
@@ -262,6 +261,11 @@
         font-size: .5em;
         margin-left: .2em;
         vertical-align: .25em;
+    }
+    :is(:host(.blade) & div:nth-child(2),div:nth-child(4)) dd:has(small) {
+        transform: scaleX(.9); transform-origin: right;
+        margin-left: -.3em;
+        letter-spacing: -.025em;
     }
 }
 

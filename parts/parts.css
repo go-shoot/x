@@ -8,6 +8,7 @@ section {
     transition: opacity .5s;
     display: flex; flex-wrap: wrap; justify-content: center;
     gap: .2rem;
+    overflow-anchor: none;
 }
 
 nav {
