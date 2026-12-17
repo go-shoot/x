@@ -19,7 +19,7 @@ class Cache {
                 ),
                 Cache.link(['ratchet'], '核輪⬧固鎖輪盤'), Cache.link(['bit'], '軸心')
             ],
-            parts: Parts.map(P => P.push({all: [...new Set([...P].flat(9)), Part.types.chi[[...P.attr][0]]].filter(p => p)}))
+            parts: Parts.map(P => P.push({all: [...new Set([...P].flat(9)), Part.types.chi[[...P.attr][0]]].filter(Boolean)}))
         });
     }
     static link = ([comp, line, group], text) => ({text,

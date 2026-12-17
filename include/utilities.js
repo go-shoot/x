@@ -201,7 +201,7 @@ Transition.popover.callback = (action, popover) => {
 
 const Glossary = async (where = document.body) => {
     if (!(where instanceof Node)) return;
-    let p = [where.Q('p'), where.Q('x-part', []).map(tile => tile.sQ('p'))].flat(9).filter(node => node);
+    let p = [where.Q('p'), where.Q('x-part', []).map(tile => tile.sQ('p'))].flat(9).filter(Boolean);
     if (!p.length) return;
     if (!Q('#glossary')) {
         addEventListener('click', ev => {

@@ -65,15 +65,15 @@ desc</pre>
             let [code, name, desc, imgs] = ev.target.value.split('\n'), type, name1, name2, bey;
             name && /[ア-ン]|[a-z]{4,}/.test(name) ? [name1, name2, type] = name.split('|') : bey = name;
             desc = desc?.split('|');
-            imgs = imgs?.split(' ').filter(url => url);
-            result = {code, bey, name: name1 ? [name1, name2].filter(n => n) : null, type, desc, imgs};
+            imgs = imgs?.split(' ').filter(Boolean);
+            result = {code, bey, name: name1 ? [name1, name2].filter(Boolean) : null, type, desc, imgs};
             FORM.json.innerText = JSON.stringify(result, (k, v) => v || undefined, 4).replace(/\n\s{8,}|\n\s{4,}(?=[\]\}])/g, '') + ',';
         } else if (ev.target.id == 'part') {
             let [abbr, names, attr, stat, desc] = ev.target.value.split('\n'), group;
             [abbr, group] = abbr.split('|');
             names = Object.fromEntries(names.split('|').map(n => [/[ア-ン]/.test(n) ? 'jap' : 'eng', n]));
-            attr = attr?.split('|').filter(v => v);
-            stat = stat?.split(',').map(s => /^\d+$/.test(s.trim()) ? parseInt(s) : s).filter(v => v);
+            attr = attr?.split('|').filter(Boolean);
+            stat = stat?.split(',').map(s => /^\d+$/.test(s.trim()) ? parseInt(s) : s).filter(Boolean);
             result = {[abbr]: {group, names, attr, stat, desc}};
             FORM.json.innerText = JSON.stringify(result, (k, v) => v || undefined, 4).replace(/\n\s{12,}|\n\s{8,}(?=[\]\}])/g, '').replace(/^\{|\}\n$/g, '') + ',';
         }

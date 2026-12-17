@@ -239,7 +239,7 @@ class ScoreMatrix { //row: parts, col: boxes
         let scores = [];
         for (let r = 0; r < this.R; r++)
             scores.push({r, v: this.scores[r * this.C + c]});
-        cutout.Parts = new Set(scores.sort((a, b) => a.v - b.v).map(({r}) => Asset.find(r, this.comp)).filter(P => P));
+        cutout.Parts = new Set(scores.sort((a, b) => a.v - b.v).map(({r}) => Asset.find(r, this.comp)).filter(Boolean));
     }) ?? this;
 }
 const App = () => Promise.all([DB.get.essentials({flat: true}), App.worker.session()])
