@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<title>非官方資訊站⬧Unofficial site🙼爆旋陀螺X⬧戰鬥陀螺X⬧ベイブレードX⬧Beyblade X</title>
+<meta name="description" content="最新日本陀螺情報、所有部件圖鑑、限量産品，都一應俱全。">
+<script defer src="include/common.js"></script>
+<link rel="icon" href="img/blade/CX/chip/Vl.png" type="image/png">
+<link rel="apple-touch-icon" href="img/blade/CX/chip/Vl.png">
+<link rel="stylesheet" href="index.css">
+<img src="https://beyblade.takaratomy.co.jp/anime/_image/kv_chara.png" hidden>
+<video src="./bg.mp4" muted autoplay playsinline></video><video src="./bg.mp4" muted playsinline></video>
+
+<input>
+
+<header>
+    <h1 hidden>爆旋陀螺X⬧戰鬥陀螺X⬧ベイブレードX⬧Beyblade X</h1>
+    <img src="https://beyblade.takaratomy.co.jp/_image/cmn_logo.svg" alt="戰鬥陀螺X⬧爆旋陀螺X⬧ベイブレードX⬧Beyblade X">
+    <h2>非官方資訊站</h2>
+</header>
+
+<section id="search">
+    <a href="/x/products/"> 產品</a>
+    <a href="/x/parts/?blade"> 部件</a>
+    <a href="/x/prizes/"> 景品</a>
+    <div></div>
+    <a href="/x/settings/"> 設定</a>
+    <a href="/x/models/">&#xe022; 組裝</a>
+    <a href="/x/customize/design.html?sheet"> 設計</a>
+    <search><ul></ul><input type="search"></search>
+    <ol class="history"></ol>
+    <ol class="preview"></ol>
+    <ol class="links"></ol>
+</section>
+
+<section id="news"><h3>最新產品</h3></section>
+
+<section id="reboot">
+    <div><i id="reset">&#xe010;</i><span id="all">重設一切</span></div>
+    <a href="../"><img src="../25th.png"></a>
+    <p></p>
+</section>
+
+<footer>
+    本站所使用的圖片及模型主要取材至TAKARA TOMY及相關商家的官方網站及APP。
+    對於本站所載資料的準確性或完整性，製作者不會作任何保證或聲明，或因提供或使用此網資料而直接或間接引致的任何損失、損壞或傷害，負上任何責任。
+    <br>Developed and Designed by V Man (MKK). 2023–.
+</footer>
+
+<link rel="stylesheet" href="parts/part.css">
+<script type="module" src="index.js"></script>
+<script type="module">
+let pref = Storage('pref')?.parts;
+pref && (Q('#search a[href^="/x/parts"]').href = '/x/parts/' + pref);
+</script>
+<script>
+document.querySelector('body>input').onkeypress = ev => {
+    if ((ev.keyCode || ev.which) != 13) return;
+    typeof Q != 'undefined' && gtag('event', 'PRIVATE');
+    ev.target.value = ev.target.value.trim().replaceAll(/[“”]/g, '"');
+    if (/^i#.+$/i.test(ev.target.value))
+        return location.href = `https://instagram.com/explore/tags/${/(?<=#).+/.exec(ev.target.value)}`;
+    if (/^i@.+$/i.test(ev.target.value))
+        return location.href = `https://instagram.com/${/(?<=@).+/.exec(ev.target.value)}`;
+    if (/^x\?.+$/i.test(ev.target.value))
+        return location.href = `https://x.com/search?q=${/(?<=\?).+/.exec(ev.target.value)}&f=live`;
+    if (/^x#.+$/i.test(ev.target.value))
+        return location.href = `https://x.com/hashtag/${/(?<=#).+/.exec(ev.target.value)}/?f=live`;
+    if (/^t\?.+$/i.test(ev.target.value))
+        return location.href = `https://www.threads.net/search?q=${/(?<=\?).+/.exec(ev.target.value.replace('#', '%23'))}`;
+    return location.href = ev.target.value.replace(/^((?!http:\/\/|https:\/\/).)/i, 'https://$1');
+}
+</script>

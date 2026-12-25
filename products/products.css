@@ -1,0 +1,155 @@
+nav {
+    output {
+        grid-area: 2/3; place-self: end;
+        line-height: .8;
+        font-size: 3rem; 
+        white-space: nowrap;
+        
+        &:not(:empty)&::after {
+            content: '結果';
+            font-size: .7rem;
+        }
+    }
+    label:has(#garage) {
+        font-size: 2em;
+        margin-left: .25em;
+        grid-area: 1/3/3/4; place-self: center start;
+    
+        &+div {
+            display: contents;
+            font-size: .8em;
+
+            >* {width: 5.4em !important;}
+            .LED:has(input[name=mode]) {
+                grid-area: 1/2; align-self: end;
+                justify-content: space-around;
+            }
+            #copy {grid-area: 2/2;}
+        }
+    }
+    label:has(#garage:checked)~form :has(input[name=lang]),
+    label:has(#garage:not(:checked))+div {display: none;}
+
+    label:has(input[type=search]) {
+        display: contents;
+
+        span {
+            font-size: .7rem; line-height: 1.1;
+            grid-area: 1/3; place-self: end;
+            width: 2em;
+        }
+        &::after {
+            content: '\e00a'; font-size: 1.1rem;
+            grid-area: 1/4;
+            width: 1.7rem;
+            line-height: 1.5;
+            border-radius: 5em;
+        }
+    }   
+    input[type=search] {
+        grid-area: 1/4;
+        padding: 0 .3em 0 1.9em;
+        background: none; outline: none;
+        font-size: 1em; color: var(--on);
+
+        &::-webkit-search-cancel-button {display: none;}
+        &::placeholder {font-size: .8em;}
+    }
+    input[type=reset] {
+        grid-area: 2/4;
+        font-size: .8em;
+    }
+    #copy,input[type=search],input[type=reset] {
+        place-self: center;
+        width: 7rem;
+        border: none;
+        height: 1.4rem;
+        background: var(--overlay); border-radius: 3em;
+    }
+    #copy,label::after,input[type=reset] {
+        background: var(--theme);    
+        color: var(--backdrop);
+    }
+}
+::-webkit-details-marker {
+    display: initial;
+}
+main {
+    width: max-content; min-width: 23rem;
+}
+details.stretch p {max-width: min(510px,100vw);}
+details:has(#filter) {
+    padding: 0 .5rem; margin-bottom: 2em;
+    user-select: none; -webkit-user-select: none;
+    font-size: .8em;
+    isolation: isolate;
+
+    summary {
+        list-style: revert;
+        text-align: left;
+        margin: 4em 0 .2em 0;
+    }
+    &:has([type=checkbox]:not(:checked)) summary {
+        color: var(--accent);
+    }
+    summary i {
+        font-style: italic; color: var(--on);
+    }
+    fieldset {
+        margin: 0 0 .5em 1em; padding-right: .5em;
+        display: flex; gap: 1.5em;
+    }
+    legend {
+        text-align: left;
+        margin-top: .2em;
+        cursor: pointer;
+        
+        button {
+            pointer-events: none;
+            margin-left: .5em;
+        }
+    }
+    label {
+        position: relative;
+        font-size: .9em;
+        
+        &.¬ img {filter: saturate(0) brightness(99) brightness(.8);}
+    }
+    fieldset:not(#line) label::after {
+        content: '';
+        position: absolute; inset: .8em -.5em -.1em -.5em;
+        background: var(--light);
+        transform: skew(-20deg);
+        z-index: -1;
+    }
+    label.H::after {background: var(--dark) !important;}
+    fieldset#line {
+        gap: 1em;
+
+        img {
+            height: 2em; 
+            pointer-events: none;
+        }
+    }
+}
+
+.loading>*,.loading~* {
+    display: none !important;
+}
+
+nav:has(#garage:checked)+main table {
+    user-select: none; -webkit-user-select: none;
+}
+tr {
+    cursor: pointer;
+}
+nav:has(#garage:checked)+main .marked {
+    outline: .1em solid yellow; outline-offset: -.2em;
+}
+th:not(:has(input:checked))::before {
+    text-shadow: none;
+    color: dimgray;
+}
+tfoot {
+    visibility: hidden;
+}

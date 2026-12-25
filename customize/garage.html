@@ -1,0 +1,81 @@
+<title>存庫</title>
+<script defer src=../include/common.js></script>
+<link rel="stylesheet" href="garage.css">
+<nav>
+    <menu></menu>
+    <form>
+        <fieldset class="LED">
+            <div>
+                <i>&#xe025;</i>
+                <label>港<input name=lang type=radio value=hk></label>
+                <label>台<input name=lang type=radio value=tw></label>
+            </div>
+            <div>
+                <i>&#xe028;</i>
+                <label>擁有<input name=view type=radio value=acquired checked></label>
+                <label>全部<input name=view type=radio value=all></label>
+            </div>
+            <div>
+                <i>&#xe033;</i>
+                <label>預設<input name=sort type=radio value=default checked></label>
+                <label>TIER<input name=sort type=radio value=tier></label>
+            </div>
+        </fieldset>
+        <button popovertarget="prompt">AI prompt</button>
+        <div>
+            <button id="export">&#xe03e; 下載</button>
+            <label class="button"><input id="import" type="file" accept="application/json">&#xe03f; 上載</label>
+        </div>
+    </form>
+</nav>
+<main>
+    <details class="tool">
+        <summary class="loading">提示</summary>
+        <ul class="default">
+            <li>請以<a href="../products/">［商品頁］</a>的 &#xe045; 以選取（如未有出現，重新再進入即可）</li>
+            <li>點擊表格以 ± 整顆陀螺；按住半秒以 ± 單組件</li>
+            <li>［存庫］所選取的能在本頁查看；［標記］僅在商品頁表格有標示，供你日後參考用</li>
+            <li>在此頁圖片按住半秒能複選，才進行Tier調節</li>
+        </ul>
+    </details>
+</main>
+<dialog id="prompt" popover="auto">
+    <button id="copy" class="text">&#xe038; 複製</button>
+    <a href="https://arena.ai/" target="_blank">&#xe023; 去試試</a>
+    <textarea></textarea>
+    <p hidden>
+以下是我擁有的Beyblade X組件，請參考如https://www.bbxweekly.com/、Tier list或玩家社區的資訊，替我組合出最強的三顆陀螺，每款組件只能出現一次。
+
+請留意CX blade需以三層結構Lock Chip+Main Blade+Assist Blade或四層結構Lock Chip+Over Blade+Metal Blade+Assist Blade方式組裝。
+
+而且部分Blade或Bit可能是Ratchet一體型(Ratchet-integrated)，並不能加上Ratchet；還有部分Blade如ClockMirage只能配搭上Simple ratchet（即5尾的），請查詢清楚，確保現實上能組裝。
+</p>
+</dialog>
+<template id="li">
+    <li>
+        <select name="tier">
+            <option>-</option>
+            <option value="0" style="--tier:oklch(.5 .25 -20)">T0</option>
+            <option value="1" style="--tier:oklch(.5 .15 20)">T1</option>
+            <option value="2" style="--tier:oklch(.5 .25 90)">T2</option>
+            <option value="3" style="--tier:oklch(.5 .25 120)">T3</option>
+            <option value="4" style="--tier:oklch(.5 .15 160)">T4</option>
+            <option value="5" style="--tier:oklch(.5 .05 210)">T5</option>
+            <option value="6" style="--tier:oklch(.5 .01 210)">T6</option>
+        </select>
+        <figure>
+            <img>
+            <figcaption></figcaption>
+        </figure>
+        <select name="acquired"></select>
+    </li>
+</template>
+
+<script type="module">
+    import DB from '../include/DB.js';
+    import Garage from './garage.js';
+    Q('main').prepend(DB().then(Garage));
+</script>
+<script src="https://aeoq.github.io/diamond-grid.mjs" type="module"></script>
+<link rel="stylesheet" href="../parts/part.css">
+<link rel="stylesheet" href="../prizes/prize.css">

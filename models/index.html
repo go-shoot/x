@@ -1,0 +1,322 @@
+<title>陀螺3D模型</title>
+<meta name="description" content="【爆旋陀螺 戰鬥陀螺 Beyblade X】使用官方 App 3D 模型的模擬組裝器。立即以你最愛的配色或配置組裝，並計算金屬偏重心度、重心高度。">
+<meta property="og:image" content="https://go-shoot.github.io/x/img/blade/VnLc.png">
+<script defer src=../include/common.js></script>
+<script src="https://aeoq.github.io/drag-knob.mjs" type="module"></script>
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="index.css">
+
+<nav>
+    <menu></menu>
+    <form>
+        <button type="button" id="save">&#xe006; 保存全部</button>
+        <button type="button" id="delete">&#xe008; 刪除全部</button>
+        <button type="button" id="reset"> 重設</button>
+        <span>展開</span>
+        <label class="toggle"><input type="checkbox"></label>
+        <fieldset>
+            <drag-knob name="speed" range="-.5/.5/.01"><i>轉速</i></drag-knob>
+            <drag-knob name="rotate" range="-180/180/1/°" class="fine adjust" style="display: none;"><i>角度</i></drag-knob>
+        </fieldset>
+    </form>
+</nav>
+<main>
+    <section id="search">
+        <span>選擇配色：</span><input type="color"><input type="color">
+        <button id="random">&#xe02f; 隨機組裝</button><span>或</span>
+        <search><input type="search" placeholder="搜索部件：請由底（軸心）開始往上組裝"></search>
+        <ol class="preview"></ol>
+        <ol class="assembled"></ol>
+        <dl>
+            <dt>全高<dd><output></output>
+            <dt>金屬零件重心高度<dd><output></output>
+            <dt>金屬零件偏重心度<dd><output></output>
+            <dt>金屬零件外重心度<dd><output></output>
+            <dt>重量<dd><output></output>
+        </dl>
+        <form style="display:contents">
+            <label class="LED"><input type="checkbox" id="0" checked class="selected">#1</label>
+            <label class="LED"><input type="checkbox" id="1" checked>#2</label>
+            <label class="LED"><input type="checkbox" id="2" checked>#3</label>
+        </form>
+        <h1 class="loading"></h1>
+        <small>重量外數值以模型計算，與實物或有不同</small>
+    </section>
+    <section id="canvas"></section>
+    <div id="models"><figure><canvas></canvas></figure></div>
+</main>
+<!-- 
+find ./ -type f \( -iname "*.glb" -o -iname "*.gltf" \) -print0 | while IFS= read -r -d '' file; do gltf-transform optimize "$file" "$file" --compress draco --texture-compress webp; done
+-->
+<script type="module">
+import DB from '../include/DB.js';
+import IndexSearch from '../index.js';
+import { Bey, Search } from '../parts/bey.js';
+import Model from './model.js';window.Model=Model;
+import PI from 'https://aeoq.github.io/pointer-interaction.mjs';
+import * as THREE from 'three/webgpu';
+// swap part/randomize: assemble&compute&name; swap/pull mode: assemble&compute; flip mode/rotate: compute;
+let MODEL, PARTS;
+Q('main').prepend(DB().then(() => DB.get.essentials({drop: false}).then(Ps => {
+    PARTS = Ps;
+    [...Ps.blade.values()].forEach(P => P.revise?.());
+    App.search.onfocus();
+    if (!/^\?.X.?-?\d+/i.test(location.search)) return App.load();
+    App.events.load.product(App.search.value = location.search.substring(1))
+        .then(() => App.events.switch.bey([true, false, false]));
+    window.history.replaceState(null, '', location.pathname);
+})));
+
+const App = {
+    selected: {BP: null, Bey: null}, 
+    LImapBP: new WeakMap(), BPmapLI: new WeakMap(),
+    search: Q('input[type=search]'), h1: Q('h1'),
+    map (BP, li, colors) {
+        Model.BeyPart.modes[BP.Part.subcomp]?.find(BP.Part.abbr) && !li.Q('button.mode') && li.append(E('button.mode'));
+        E(li).set({dataset: {colors}});
+        App.BPmapLI.set(BP, li) && App.LImapBP.set(li, BP);
+    },
+    events () {
+        PI.events({'.scroller,#search ol,dl': {scroll: {x: true}}, '#canvas canvas': {drag: PI => true}});
+        Q('#random').onclick = App.events.randomize;
+        App.search.onkeydown = App.events.load.product;
+        Q('.preview').onclick = App.events.swap.part;
+        Q('.assembled').onclick = ev => ev.target.matches('button.mode') ? App.events.switch.mode(ev) : App.show.controls(ev);
+        Q('main').onclick = ev => ev.target.closest('#models,.assembled') || Q('canvas.PI-dragged') || App.close.controls();
+        document.forms[0].oninput = App.events.adjust;
+        document.forms[0].onclick = App.events.button;
+        document.forms[1].oninput = App.events.switch.bey;
+    },
+    async load (beys) {
+        App.h1.innerText = '';
+        let pathPad = path => Model.meta.CX.has(path[0]) ? ['blade', 'CX', ...path] : path;
+        beys = [beys ?? await DB.get('user', 'assemble')].flat().filter(Boolean);
+        MODEL || (beys = beys.concat(App.default).slice(0, 3));
+        beys = beys.map(parts => parts instanceof Map ?
+            [...parts].map(([path, obj]) => [PARTS.at(pathPad(path)), typeof obj == 'string' ? {code: obj} : obj]) :
+            Object.entries(parts).map(([comp, {abbr, code}]) => [PARTS.at(pathPad([comp, abbr])), {code}])
+        );
+        if (MODEL) {
+            await Promise.all(beys[0].map(([P, {code}]) => App.selected.Bey.swap(P, code)));
+            App.selected.Bey.assemble();
+        } else {
+            await new Promise(res => Q('#canvas').append((MODEL = new Model(beys, {onExecuted: res})).canvas));
+            App.selected.Bey = MODEL.bey.focused;
+        }
+        App.show.specs().info(true);
+    },
+    hydrate: () => Promise.all([...App.selected.Bey].map(async ([comp, {Part: P}]) => {
+        let query = new Set([P.abbr]), path;
+        let li = IndexSearch.find.parts({[comp]: query, free: query}).find(li => {
+            path = li.firstChild.dataset.path?.split(',') ?? [];
+            return path.at(-1) == P.abbr && path.at(-2) == comp;
+        });
+        let colors = (await new Search(path)).beys.map(([code]) => code);
+        App.map(App.selected.Bey.get(comp), li, colors);
+    })),
+    show: {
+        async info (redo) {
+            if (!App.selected.Bey?.size) return App.h1.innerText = '未有模型';
+            App.BPmapLI.get(App.selected.Bey.get('bit')) || await App.hydrate();
+            Q('.assembled').replaceChildren(...[...App.selected.Bey.values()].map(BP => App.BPmapLI.get(BP)));
+            (redo || !App.selected.Bey.deliverables.name) && App.selected.Bey.name();
+            let {name, weight} = App.selected.Bey.deliverables;
+            App.h1.innerText = name;
+            Q('dd:last-of-type output').innerHTML = weight;
+        },
+        specs (redo) {
+            if (!App.selected.Bey) return App.show;
+            (redo || !App.selected.Bey.deliverables.specs) && App.selected.Bey.compute();
+            App.selected.Bey.deliverables.specs.map((v, i) => Q('output')[i].value = Math.round(v * 100) / 100);
+            return App.show;
+        },
+        controls (ev) {
+            if (ev.target.tagName != 'BUTTON') return;
+            App.selected.BP = App.LImapBP.get(ev.target.closest('li'));
+            App.close.controls();
+            App.show.knobs();
+            let {firstChild: {dataset: {path}}, dataset: {colors}} = ev.target.closest('li');
+            setTimeout(() => 
+                new Model(new Map([[path.split(','), colors.split(',')]]), {onclick: App.events.tune.color}), 
+                Q('#models [data-engine]') ? 250 : 0 // wait until closed
+            ); 
+        },
+        knobs: (show = true) => App.selected.BP.Part.comp == 'bit' || Q('drag-knob.adjust', knob => {
+            show && (knob.style.display = 'inline-grid');
+            knob.pauseEvent = true;
+            knob.value = App.selected.BP.adjust[knob.name] ?? 0;
+            knob.pauseEvent = false;
+        }),
+    },
+    close: {controls () {
+        let figure = Q('#models figure');
+        figure.replaceChildren(figure.firstChild);
+        figure.scrollLeft = 0;
+        Q('drag-knob.adjust', knob => knob.style.display = 'none');
+    }},
+    serialize: bey => bey == null ? MODEL.beys.map(bey => bey.serialize()) : bey.serialize(),
+    default: [new Map([
+        [['bit', 'I'], 'BXH-23'], 
+        [['ratchet', '4-50'], 'BX-49'],
+        [['blade', 'HrSh'], 'BX-55_01']
+    ]), new Map([
+        [['bit', 'M'], 'BXG-21'], 
+        [['ratchet', 'M-85'], 'BX-50_04'], 
+        [['blade', 'CX', 'assist', 'G'], 'BXH-23'], 
+        [['blade', 'CX', 'chip', 'Vl'], 'BXH-14'], 
+        [['blade', 'CX', 'main', 'An'], 'BXG-81']
+    ]), new Map([
+        [['bit', 'M'], 'BX-45'], 
+        [['blade', 'BlGr'], 'UX-19']
+    ])],
+}
+Object.assign(App.events, {
+    redraw: () => App.events.reset(true),
+    reset (redraw) {
+        App.selected.Bey.values().forEach(part => part.remove());
+        Q('input[type=color],.assembled,h1,output', node => node.value = node.innerHTML = '');
+        App.h1.innerText = '未有模型';
+        redraw && App.events.randomize();   
+    },
+    randomize () {
+        let inputs = Q('input[type=color]', []), matched = {};
+        let picked = inputs.map(i => i.value).filter(v => v != '#000000');
+        picked.length === 0 && (picked = [inputs[0].value = color.random()]);
+        new O(Model.COLORS).each(([comp, obj]) => obj.each(([code, colors]) => Math.min(...
+            picked.flatMap(picked => colors.map(c => c ? color.distance(picked, `#${c.substring(0, 6)}`) : Infinity))
+        ) < .1 && (matched[comp] ??= []).push({comp, code})));
+
+        let drawn = new Map();
+        let draw = c => {
+            let pool = c ? matched[c] : [...matched.blade ?? [], ...matched.main ?? [], ...matched.over ?? []];
+            if (!pool || pool.length === 0) return Promise.reject('Empty');
+            let {comp, code} = pool[Math.floor(Math.random() * pool.length)];
+            return new Search(code).then(r => drawn.set([comp, new Bey(r.beys[0])[comp].abbr], code));
+        }
+        let rest = {blade: [], main: ['assist', 'chip'], over: ['assist', 'metal', 'chip']};
+        draw().then(() => Promise.all([...rest[drawn.keys().next().value[0]], 'ratchet', 'bit'].map(c => draw(c))))
+              .then(() => App.load(drawn)).catch(er => er == 'Empty' ? App.events.redraw() : console.error(er));
+    },
+    load: {product (ev) {
+        if (typeof ev != 'string' && ev.key != 'Enter') return;
+        App.selected.Bey?.values().forEach(part => part.remove());
+        let code = (typeof ev == 'string' ? ev : ev.target.value).toUpperCase().replace('-', '');
+        let comps = Object.keys(Model.COLORS).filter(comp => Model.COLORS[comp][code]);
+        return comps.length ? 
+            new Search(code).then(r => App.load(new Map(comps.map(c => [[c, new Bey(r.beys[0])[c].abbr], code])))) :
+            App.load(new Map());
+    }},
+    swap: {async part (ev) {
+        if (ev.target.tagName != 'BUTTON') return;
+        App.h1.innerText = '';
+        let P = PARTS.at(ev.target.dataset.path), code, model;
+        let colors = ev.target.matches('.hasbro') ? [null] : (await new Search(P.path)).beys.map(([code]) => code);
+        for (code of colors) {
+            model = await MODEL.fetch(P, code);
+            if (model) break;
+        }
+        if (!model) return;
+        App.search.value = '';
+        App.selected.BP = await App.selected.Bey.swap(P, model, {code});
+        App.map(App.selected.BP, ev.target.closest('li').cloneNode(true), colors);
+        App.show.knobs(false); // reset to 0
+        App.show.specs().info(true);
+        gtag('event', 'ASSEMBLE', {PART: P.abbr});
+    }},
+    switch: {
+        bey (ev) {
+            if (Array.isArray(ev))
+                return ev.forEach((visible, i) => MODEL.beys[i].group.visible = Q(`[id='${i}']`).checked = visible);
+            if (App.selected.Bey == MODEL.beys[ev.target.id])
+                return (App.selected.Bey.group.visible = ev.target.checked) || true;
+            ev.target.checked = !ev.target.checked;
+            App.selected.Bey = MODEL.beys[ev.target.id].focus();
+            Q('.LED .selected').classList.remove('selected');
+            ev.target.classList.add('selected');
+            App.show.specs().info();
+        },
+        mode: ev => App.LImapBP.get(ev.target.closest('li')).mode().then(notFlip => App.show.specs(!notFlip))
+    },
+    tune: {color: code => 
+        App.selected.BP.recolor(code.innerText, Model.repaintable(App.selected.BP.Part) && code.dataset.colors.split(','))
+    },
+    adjust (ev) {
+        if (ev.target.name == 'speed') return MODEL.speed = -ev.target.value;
+        if (ev.target.type == 'checkbox') return MODEL.open = !MODEL.open;
+        App.selected.BP[ev.target.name](ev.target.value);
+        //App.show.specs(true); // not when spreaded
+    },
+    button (ev) {
+        if (ev.target.id == 'reset')
+            return App.events.reset();
+        if (ev.target.type == 'button')
+            Promise.try(App.events[ev.target.id]).then(() => {
+                let original = ev.target.innerText;
+                ev.target.innerText = '';
+                setTimeout(() => ev.target.innerText = original, 1000);
+            });
+    },
+    save: () => DB.put('user', {assemble: App.serialize()}),
+    delete: () => DB.prepare.os('user', 'rw').delete('assemble'),
+});
+App.events();
+new MutationObserver(([en]) => en.target.classList.toggle('loading', en.target.innerText == '')).observe(App.h1, {childList: true});
+
+Model.Bey.prototype.name = function() {
+    let Ps = {};
+    [...this.values()].forEach(BP => Ps[BP.Part.subcomp] = BP.Part);
+    Ps.blade ??= [...Model.meta.CX].map(c => Ps[c]).filter(Boolean);
+    let {names: {chi, rest}, weight} = new Bey(Ps);
+    this.deliverables.name = (chi?.join('') || '未命名') + rest;
+    this.deliverables.weight = weight.substring(0, 2) + `<sup>${weight.at(-1)}</sup>`;
+}
+const color = {
+    random () {
+        let [h, s, l] = [Math.random() * 360, Math.random() / 2 + .5, Math.random() / 4 + .375];
+        let a = s * Math.min(l, 1 - l);
+        let k = n => (n + h / 30) % 12;
+        let f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+        let toHex = x => Math.round(x * 255).toString(16).padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+    },
+    distance (...colors) {
+        colors = colors.map(c => {
+            c = new THREE.Color(c);
+            const v = new THREE.Vector3(c.r, c.g, c.b);
+            v.applyMatrix3(color.M1).set(Math.cbrt(v.x), Math.cbrt(v.y), Math.cbrt(v.z)).applyMatrix3(color.M2);
+            return {L: v.x, C: Math.hypot(v.y, v.z), h: Math.atan2(v.z, v.y)};
+        });
+        const delta = new O(colors[0]).minus(colors[1]);
+        delta.h = 2 * Math.sqrt(colors[0].C * colors[1].C) * Math.sin(Math.atan2(Math.sin(delta.h), Math.cos(delta.h)) / 2);
+        return Math.hypot(0.25 * delta.L, 1 * delta.C, 2 * delta.h);
+    },
+    M1: new THREE.Matrix3().set(
+        0.4122214708, 0.5363325363, 0.0514459929,
+        0.2119034982, 0.6806995451, 0.1073969566,
+        0.0883024619, 0.2817188376, 0.6299787005
+    ),
+    M2: new THREE.Matrix3().set(
+        0.2104542553,  0.7936177850, -0.0040720468,
+        1.9779984951, -2.4285922050,  0.4505937099,
+        0.0259040371,  0.7827717662, -0.8086757993
+    )
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "【爆旋陀螺 戰鬥陀螺 Beyblade X】陀螺3D模型",
+  "applicationCategory": "EntertainmentApplication",
+  "inLanguage": "zh-Hant",
+  "description": "使用官方 App 3D 模型的模擬組裝器。立即以你最愛的配色或配置組裝，並計算金屬偏重心度、重心高度。",
+  "featureList": [
+    "3D Beyblade X part assembly and swapping",
+    "Custom color picking and OKLCH-based color-matched randomization",
+    "Gimmick mode toggling and exploded-view inspection",
+    "Multi-Beyblade comparison (up to 3 builds)",
+    "Model-based height, weight, center-of-mass, and moment estimates"
+  ]
+}
+</script>
