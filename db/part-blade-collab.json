@@ -96,7 +96,7 @@
         },
         "stat": ["31+",480],
         "desc": "(3-60GB tent.)",
-        "attr": ["def","right","BX"],
+        "attr": ["sta","right","BX"],
         "from": "WyGl"
     },
     "DRS": {

@@ -1,4 +1,4 @@
-<title>陀螺3D模型</title>
+<title>3D模型自由模擬組裝</title>
 <meta name="description" content="【爆旋陀螺 戰鬥陀螺 Beyblade X】使用官方 App 3D 模型的模擬組裝器。立即以你最愛的配色或配置組裝，並計算金屬偏重心度、重心高度。">
 <meta property="og:image" content="https://go-shoot.github.io/x/img/blade/VnLc.png">
 <script defer src=../include/common.js></script>
@@ -11,7 +11,8 @@
     <form>
         <button type="button" id="save">&#xe006; 保存全部</button>
         <button type="button" id="delete">&#xe008; 刪除全部</button>
-        <button type="button" id="reset"> 重設</button>
+        <button type="button" id="reset">&#xe029; 重設</button>
+        <button type="button" id="capture">&#xe015; 截圖</button>
         <span>展開</span>
         <label class="toggle"><input type="checkbox"></label>
         <fieldset>
@@ -52,7 +53,7 @@ find ./ -type f \( -iname "*.glb" -o -iname "*.gltf" \) -print0 | while IFS= rea
 import DB from '../include/DB.js';
 import IndexSearch from '../index.js';
 import { Bey, Search } from '../parts/bey.js';
-import Model from './model.js';window.Model=Model;
+import Model from './model.js';
 import PI from 'https://aeoq.github.io/pointer-interaction.mjs';
 import * as THREE from 'three/webgpu';
 // swap part/randomize: assemble&compute&name; swap/pull mode: assemble&compute; flip mode/rotate: compute;
@@ -249,10 +250,12 @@ Object.assign(App.events, {
     button (ev) {
         if (ev.target.id == 'reset')
             return App.events.reset();
+        if (ev.target.id == 'capture')
+            return MODEL.capture = true;
         if (ev.target.type == 'button')
             Promise.try(App.events[ev.target.id]).then(() => {
                 let original = ev.target.innerText;
-                ev.target.innerText = '';
+                ev.target.innerText = '\uE014';
                 setTimeout(() => ev.target.innerText = original, 1000);
             });
     },

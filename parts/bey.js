@@ -248,7 +248,7 @@ class Preview {
             ev.target.tagName == 'INPUT' && model.list.reorder(ev.target.checked ? 'hue' : false);
         }
         Q('#models').append(
-            E('label.toggle', {onclick: reorder, title: ' 排序'}, E('input', {type: 'checkbox', name: 'hue'})), 
+            E('label.toggle', {onclick: reorder, title: '\uE02A 排序'}, E('input', {type: 'checkbox', name: 'hue'})),
             E('figure>canvas') 
         );
         return new Search(path).then(({beys}) => {

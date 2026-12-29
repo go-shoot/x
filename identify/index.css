@@ -56,8 +56,8 @@ main ol {
         &:not(.inactive) :is(label,button) {cursor: pointer; color: var(--theme);}
 
         >:is(fieldset,label) {
-            &::before {color: var(--theme); content: ' ';}
-            &::after  {color: var(--theme); content: ' ';}
+            &::before {color: var(--theme); content: '\e010\20 ';}
+            &::after  {color: var(--theme); content: ' \e00f';}
         }    
     }
     fieldset {

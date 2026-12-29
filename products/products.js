@@ -1,7 +1,7 @@
 import DB from '../include/DB.js'
-import { Part, Cell } from '../parts/part.js';
+import { Cell } from '../parts/part.js';
 import { Bey, Preview, Search } from '../parts/bey.js';
-import { FilterForm, Markup } from '../include/utilities.js';
+import { FilterForm } from '../include/utilities.js';
 import Garage from '../customize/garage.js';
 import PI from 'https://aeoq.github.io/pointer-interaction.mjs';
 
@@ -162,7 +162,7 @@ Object.assign(Filter, {
             'St': {label: new A('Set', {title: '至少包含兩陀螺'})},
             'SS': {label: new A('Stadium Set', {title: '含對戰盤及陀螺'})},
             'RB': {label: new A('Random Booster', {title: '單陀螺抽包'})},
-            'Lm': {label: new A('', {title: '官方網站產品頁未有收錄'})}
+            'Lm': {label: new A('\uE002', {title: '官方網站產品頁未有收錄'})}
         }), {name: 'type'}],
         [new O({
             'S H' : {label: 'Starter'},
@@ -170,7 +170,7 @@ Object.assign(Filter, {
             'St H': {label: 'Set'},
             'SS H': {label: 'Stadium Set'},
             'RB H': {label: 'Random Booster'},
-            'Lm H': {label: ''}
+            'Lm H': {label: '\uE002'}
         }), {name: 'type', legend: '\ue02a 異色版／再推出版'}],
         [new O({
             '¬': {label: E('img', {src: `../img/bit/B.png`})}}, 

@@ -185,7 +185,7 @@ class Tile extends HTMLElement {
             ev.stopPropagation();
             await navigator.clipboard.writeText(h5.textContent.replaceAll(/(?<! )(?=[A-Z])/g, ' '));
             let html = h5.innerHTML;
-            h5.innerText = '';
+            h5.innerText = '\uE038';
             setTimeout(() => h5.innerHTML = html, 1000);
         },
         model: async (ev, use, figure = this.sQ('figure'), svg = this.sQ('svg')) => {

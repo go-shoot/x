@@ -131,10 +131,9 @@ x-part { /*initial style before part.css*/
 .sta,label:has([value$=sta]) {--type: #f08200;}
 .bal,label:has([value$=bal]) {--type: #de0010;}
 
-a[href^='/x/products/']::before {content: '';}
-a[href^='/x/prizes/']::before {content: '';}
-a[href^='/x/parts/']::before {content: '';}
-a[href*='garage.html']::before {content: '';}
+a[href^='/x/products/']::before {content: '\e001';}
+a[href^='/x/prizes/']::before {content: '\e002';}
+a[href^='/x/parts/']::before {content: '\e003';}
 img[src*='lines.svg'][src$=X] {aspect-ratio: 1.485;}
 
 @view-transition {navigation: auto;}
@@ -193,8 +192,8 @@ output {
     color: var(--accent);
     white-space: nowrap;
 }
-button.text::before {content: ' ';}
-button.text::after {content: ' ';}
+button.text::before {content: '\e010\20 ';}
+button.text::after {content: ' \e00f';}
 
 @keyframes pull-down {
     25% {transform: translateY(2em);}
@@ -408,7 +407,7 @@ dialog {
         * {grid-column: 1/-1;}
         a {grid-area: 1/2;}
         a[href^='//']::before {content: '\e023';}
-        a[href*=model]::before {content: '\e022'; line-height: 1.5;}
+        a[href*=model]::before {content: '\e004'; line-height: 1.5;}
         a[href*=youtu]::before {
             content: '';
             display: block; width: 3em; height: 3em;

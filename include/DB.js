@@ -46,7 +46,7 @@ class Indicator extends HTMLElement {
         content: '\\e006';
     }
     :host(.error-offline)::before {content: '\\e007';}
-    :host(.error-ex)::before {content: '';}
+    :host(.error-ex)::before {content: '\e01e';}
     :host(.completed) {
         background: lime text;
         --p: 350%;

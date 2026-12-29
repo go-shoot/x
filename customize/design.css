@@ -57,7 +57,7 @@ main {
         transform: translateX(-1.1em);
 
         &::after {
-            content: '';
+            content: '\e026';
             color: var(--theme);
         }
         em {
@@ -198,9 +198,9 @@ fieldset:not(#layer) {
         &::after {
             position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
         }
-        &[data-type=image]:not(:has(img[src]))::after {content: '';}
-        &[data-type=color]:not(:has(svg[style*=background]))::after {content: '';}
-        &[data-path]::after {content: '';}
+        &[data-type=image]:not(:has(img[src]))::after {content: '\e03a';}
+        &[data-type=color]:not(:has(svg[style*=background]))::after {content: '\e02a';}
+        &[data-path]::after {content: '\e03b';}
         &[data-note]::after {content: attr(data-note);}
         &.dirty {border-color: var(--accent) !important;}
         &:has(input:checked) {

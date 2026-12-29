@@ -5,7 +5,7 @@ nav {
         min-width: 4rem; height: 1.4rem;
     }
     #reset {grid-area: 1/3;}
-    #share {grid-area: 2/3;}
+    #capture {grid-area: 2/3;}
     #delete {grid-area: 1/4;}
     #save {grid-area: 2/4;}
     fieldset {grid-area: 1/3/3/4; place-self: center start;}
