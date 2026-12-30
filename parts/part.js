@@ -219,8 +219,8 @@ class Tile extends HTMLElement {
             let canvas = this.sQ('canvas[data-engine]');
             if (!canvas) return;
             ev.stopPropagation();
-            canvas.Model.speed = use.classList == 'sta' ? -.02 : .02;
-            let stopping = () => (canvas.Model.speed = 0, removeEventListener('pointerup', stopping));
+            canvas.Model.spinΔ = use.classList == 'sta' ? -.02 : .02;
+            let stopping = () => (canvas.Model.spinΔ = 0, removeEventListener('pointerup', stopping));
             addEventListener('pointerup', stopping);
         }
     }

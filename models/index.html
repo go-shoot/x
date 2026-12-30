@@ -16,7 +16,7 @@
         <span>展開</span>
         <label class="toggle"><input type="checkbox"></label>
         <fieldset>
-            <drag-knob name="speed" range="-.5/.5/.01"><i>轉速</i></drag-knob>
+            <drag-knob name="spin" range="-.5/.5/.01"><i>轉速</i></drag-knob>
             <drag-knob name="rotate" range="-180/180/1/°" class="fine adjust" style="display: none;"><i>角度</i></drag-knob>
         </fieldset>
     </form>
@@ -242,8 +242,9 @@ Object.assign(App.events, {
         App.selected.BP.recolor(code.innerText, Model.repaintable(App.selected.BP.Part) && code.dataset.colors.split(','))
     },
     adjust (ev) {
-        if (ev.target.name == 'speed') return MODEL.speed = -ev.target.value;
-        if (ev.target.type == 'checkbox') return MODEL.open = !MODEL.open;
+        if (ev.target.name == 'spin') return MODEL.spinΔ = -ev.target.value;
+        if (ev.target.type == 'checkbox') 
+            return MODEL.animate.decay('explode').from().to(ev.target.checked ? 7 : 0).over(2);
         App.selected.BP[ev.target.name](ev.target.value);
         //App.show.specs(true); // not when spreaded
     },

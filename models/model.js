@@ -82,7 +82,7 @@ class Model {
                 return this._orbit.enableDamping = true; 
             } // bey subsequent
             ['x','y','z'].forEach(a => (this._orbit.target[a] += count[a] ?? 0, this._camera.position[a] += count[a] ?? 0));
-            [undefined, 0, 7].includes(this.exploded) && this._orbit.pan(0, 20);
+            Object.keys(count).length === 1 || this._orbit.pan(0, 20); // spread: y only
         },
     } 
     fetch = (P = this.Part, code = this.code, mode) => Promise.all([Model.repaintable(P) ?
@@ -183,14 +183,32 @@ class Model {
         this.#animation = requestAnimationFrame(() => this.#animate());
         this._orbit?.update();
         if (this.bey.focused) { // wait until assembled
-            this.exploded ??= 0;
-            let delta = this.open === true && this.exploded < 7 ? .2 : this.open === false && this.exploded > 0 ? -.2 : 0;
-            this.exploded = Math.round((this.exploded + delta) * 10) / 10;
-            this.beys.forEach(bey => bey.transform({spread: delta, speed: this.speed}));
-            delta && this.setup.camera({y: delta * (this.bey.focused.size - 1) / 2});
+            this.animate.decay();
+            this.beys.length === 1 && this.animate.orbit();
+            this.beys.forEach(bey => bey.transform({explodeΔ: this.explodeΔ, spinΔ: this.spinΔ}));
+            this.explodeΔ && this.setup.camera({y: this.explodeΔ * (this.bey.focused.size - 1) / 2});
         } else
-            this.#type == 'part' && this.speed && (this.group.rotation.y += this.speed);
+            this.#type == 'part' && (this.spinΔ != null) && (this.group.rotation.y += this.spinΔ);
         this.#render();
+        this.capture &&= this.canvas.toBlob(blob => E('a', {download: '3D陀螺.png', href: URL.createObjectURL(blob)}).click());
+    }
+    animate = {
+        timePoints: Object.assign(new Map(), {start: performance.now()}),
+        decay: (item, now = performance.now()) => item ?
+            {from: v0 => ({to: v1 => ({over: dur => 
+                this.animate.timePoints.set(item, {t0: now, v0: v0 == null ? this[item] ?? 0 : this[item] = v0, v1, dur})
+            })})} :
+            this.animate.timePoints.forEach(({t0, v0, v1, dur}, item) => {
+                let k = item == 'explode' ? 1/200 : 1/2000;
+                let updated = v0 + (v1 - v0) * (1 - Math.exp((now - t0) * -k)) / (1 - Math.exp(dur * 1000 * -k));
+                [this[`${item}Δ`], this[item]] = [updated - (this[item] ?? v0), updated];
+                Math.abs(v1 - this[item]) < k * 2 &&
+                    this.animate.timePoints.delete(item) && ([this[`${item}Δ`], this[item]] = [0, v1]);
+            }),
+        orbit: () => {
+            let angle = (performance.now() - this.animate.timePoints.start) / 2000;
+            this._camera.position.set(Math.cos(angle) * 150, Math.sin(angle) * 150, 0);
+        }
     }
     #render = () => this._renderer.render(this._scene, this._camera)
     dispose () {
@@ -278,13 +296,13 @@ Model.Bey = class extends Map {
         i == null ? this.compute(position).focus() : this.transform(position);
         return this;
     }
-    transform ({spread, speed, ...position}) {
-        if (spread || this.Model.exploded && !this.exploded) {
+    transform ({explodeΔ, spinΔ, ...position}) {
+        if (explodeΔ || this.Model.explode && !this.exploded) {
             ['ratchet', 'blade', 'assist', 'main', 'metal', 'over', 'chip'].filter(c => this.get(c)?.model)
-            .forEach((c, i) => this.get(c).model.position.y += (i + 1) * (spread || this.Model.exploded));
-            this.exploded = Math.round(this.Model.exploded) == 7;
+            .forEach((c, i) => this.get(c).model.position.y += (i + 1) * (explodeΔ || this.Model.explode));
+            this.exploded = this.Model.explode > 1;
         }
-        speed && (this.group.rotation.y += speed);
+        spinΔ && (this.group.rotation.y += spinΔ);
         position && Object.assign(this.group.position, position);
     }
     compute (position = this.group.position.clone()) {;

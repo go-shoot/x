@@ -18,6 +18,10 @@ class Bey {
             this.parts.to.names(['hk', 'tw'], true);
         }
     }
+    *[Symbol.iterator]() {
+        let Ps = [...[this.blade].flat(), this.ratchet, this.bit].filter(P => P?.abbr);
+        for (const P of Ps) yield P;
+    }
     abbr = {to: {parts: abbr => {
         abbr = new O(abbr.split(' ').map((a, i) => [Bey.comps[i], a]));
         ['ratchet', 'bit'].forEach(comp => this[comp] = 

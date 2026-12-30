@@ -177,11 +177,13 @@ class Result {
             href, target: href.startsWith('//') ? '_blank' : ''
         })
     weight = B => {
-        let button = E('li>button', [` 重量估算【`, ...B.names.chi, ...B.names.rest, `】`, E('b', B.weight)]);
+        let button = E('li>button', [`\uE036 重量估算【`, ...B.names.chi, ...B.names.rest, `】`, E('b', B.weight)]);
         return Object.assign(button, {Bey: B});
     }
 }
-import {Shohin} from './include/utilities.js'
+
+import { Shohin } from './include/utilities.js'
+import Model from './models/model.js';
 if (location.pathname == '/x/') {
     sessionStorage.news && (Q('#news').innerHTML = sessionStorage.news);
     const plugins = {
@@ -195,6 +197,23 @@ if (location.pathname == '/x/') {
         CACHE ??= await new Cache();
         Shohin.after();
         location.search && new Search(location.search.substring(1));
+
+        let products = (await DB.get('product', 'beys')).slice(0, 20)
+            .filter(([code, , bey]) => !bey.includes('/') && Model.COLORS.bit[code.replace('-', '')]).slice(0, 9);
+        let [code, , bey] = products[Math.floor(Math.random() * products.length)], model;
+        bey = [...new Bey(bey)].map(P => [P, {code}]);
+        Q('#canvas').append((model = new Model([bey])).canvas);
+
+        let last = {y: window.scrollY, t: performance.now(), v: 0};
+        window.addEventListener("scroll", () => {
+            let now = performance.now();
+            let impulse = (window.scrollY - last.y) / (now - last.t);
+            last = {
+                y: window.scrollY, t: now,
+                v: Math.max(Math.abs(last.v), Math.abs(impulse)) * Math.sign(impulse || last.v)
+            };
+            model.animate.decay('spinΔ').from(last.v / -50).to(0).over(5);
+        }, {passive: true});
 
         let seeing = new IntersectionObserver(ens => ens.forEach(en => en.target.classList.toggle('seeing', en.isIntersecting)));
         Q('header,section,time,.scroller', node => seeing.observe(node));
@@ -236,20 +255,6 @@ if (location.pathname == '/x/') {
                 lift: PI => PI.onto?.id == 'all' && reset(),
             }
         })).catch(() => caches.open('X').then(cache => cache.delete(PI)));
-
-        let swapped, sec = 1;
-        Q('video', video => E(video).set({
-            '--crossfade': sec,
-            ontimeupdate: ev => {
-                if (swapped || ev.target.duration - ev.target.currentTime > sec) return;
-                let next = ev.target[`${ev.target.autoplay ? 'next' : 'previous'}ElementSibling`];
-                next.play();
-                next.style.opacity = 1;
-                ev.target.style.opacity = 0;
-                swapped = true;
-                setTimeout(() => swapped = false, 1000 * sec);
-            }
-        }));
     })();
 }
 export default Search;

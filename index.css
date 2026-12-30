@@ -116,7 +116,7 @@ section {
         mix-blend-mode: difference;
     }
     div>:not(figure) {
-        background: var(--theme-dark);
+        background: color-mix(in srgb, var(--theme-dark) 80%,transparent);
         display: flex; place-items: center; place-content: center;
         text-transform: capitalize;
         white-space: pre-wrap;
@@ -126,7 +126,7 @@ section {
         flex-direction: column;
     }
     h5 {
-        background: var(--light,#333) !important;
+        background: color-mix(in srgb, var(--light,#333) 80%,transparent) !important;
 
         img {width: 3em;}
         ruby {
@@ -216,37 +216,20 @@ time {
     &>* {transform: scale(0);}
 }
 
-button:has(+#beginner) {
-    display: block; width: 100%;
-    background: #00000066; color: var(--theme);
-    font-size: 1.5em;
-    margin-top: 1em; padding: .5em;
-}
-#beginner {
-    max-width: 50em; max-height: 100%;
-    overflow: scroll;
-    padding: 1em;
-    background: var(--backdrop); color: var(--on);
+#canvas {
+    position: fixed; width: max(100svh,100svw); max-width: none; aspect-ratio: 1;
+    left: 50svw; top: 50svh; transform: translate(-50%,-50%);
+    z-index: -1;
+    margin: 0 auto;
+    @media (orientation: landscape) {margin-top: 4em;}
 
-    h3,h4 {
-        display: block; 
-        margin: 1em auto;
-    }
-    h3 {
-        font-size: 2em; letter-spacing: .5em;
-    }
-    h4 {
-        font-size: 1.25em;
-        border-bottom: .1em dotted;
-        text-align: left;
-    }
-    img {
-        max-width: min(calc(var(--w,100)*1%),calc(var(--w,100)/100*20em));
-    }
-    a img {
-        height: 8em;
-    }
-    a[href*=youtu]::before {
-        content: ''; color: var(--accent);
+    canvas {
+        width: 100%; height: 100%; 
+        pointer-events: auto; 
+        opacity: 0; transition: opacity 2s 2s;
+        filter: brightness(.5);
+        
+        &[data-engine] {opacity: 1;}
+        main & {transition: none; filter: none;}
     }
 }
