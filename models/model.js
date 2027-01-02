@@ -206,7 +206,7 @@ class Model {
                     this.animate.timePoints.delete(item) && ([this[`${item}Δ`], this[item]] = [0, v1]);
             }),
         orbit: t => {
-            let angle = (t - this.animate.timePoints.start) / 2000;
+            let angle = this.angle = (this.angle ?? 0) + .01;//(t - this.animate.timePoints.start) / 2000;
             this._camera.position.set(Math.cos(angle) * 200, Math.sin(angle) * 200, 0);
         }
     }
@@ -353,7 +353,7 @@ Model.BeyPart = class {
         this.#Bey = Bey;
         Object.assign(this, props); // Part, code, adjust
         this.adjust ??= {rotate: 0};
-        this.model = model; // after adjust
+        model && (this.model = model); // after adjust
         this.fused = this.Part.attr?.has('fused');
     }
     get model() {return this.#model;}
@@ -396,7 +396,7 @@ Model.BeyAssembly = class {
         if (!model) return this;
         model.position.y = 0; // move back
         model.position.y = this.#stackHeight - Model.get.dimension(model).y.min;
-        model.position.y += ({main: .6, metal: .6, over: .6, chip: -1.3}[comp] ?? 0);
+        model.position.y += ({main: .65, metal: .65, over: .86, chip: -1.24}[comp] ?? 0);
         return this;
     }
     stack (comp) {
