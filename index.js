@@ -199,7 +199,7 @@ if (location.pathname == '/x/') {
         location.search && new Search(location.search.substring(1));
 
         let products = (await DB.get('product', 'beys')).slice(0, 20)
-            .filter(([code, , bey]) => !bey.includes('/') && Model.COLORS.bit[code.replace('-', '')]).slice(0, 9);
+            .filter(([code, , bey]) => !bey.includes('/') && Model.COLORS.bit[code.replace('-', '')]).slice(0, 10);
         let [code, , bey] = products[Math.floor(Math.random() * products.length)], model;
         bey = [...new Bey(bey)].map(P => [P, {code}]);
         Q('#canvas').append((model = new Model([bey])).canvas);

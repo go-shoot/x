@@ -151,7 +151,7 @@ class Model {
         [color, alpha] = color.match(/.{1,6}/g);
         return Object.assign(clone ? material.clone() : material, {
             color: new THREE.Color(`#${color}`), 
-            transparent: !!alpha, opacity: alpha ? parseInt(alpha, 16) / 256 - .2 : 1,
+            transparent: !!alpha, opacity: alpha ? Math.max(.4, parseInt(alpha, 16) / 256 - .2) : 1,
             side: alpha ? THREE.DoubleSide : THREE.FrontSide,
             depthWrite: true // essential for bey
         });
@@ -179,12 +179,12 @@ class Model {
         }
     }
     bey = {focus: center => this.setup.camera(new O(center).minus(this._orbit.target))}
-    #animate () {
-        this.#animation = requestAnimationFrame(() => this.#animate());
+    #animate (t) {
+        this.#animation = requestAnimationFrame(t => this.#animate(t));
         this._orbit?.update();
         if (this.bey.focused) { // wait until assembled
             this.animate.decay();
-            this.beys.length === 1 && this.animate.orbit();
+            this.beys.length === 1 && this.animate.orbit(t);
             this.beys.forEach(bey => bey.transform({explodeΔ: this.explodeΔ, spinΔ: this.spinΔ}));
             this.explodeΔ && this.setup.camera({y: this.explodeΔ * (this.bey.focused.size - 1) / 2});
         } else
@@ -205,9 +205,9 @@ class Model {
                 Math.abs(v1 - this[item]) < k * 2 &&
                     this.animate.timePoints.delete(item) && ([this[`${item}Δ`], this[item]] = [0, v1]);
             }),
-        orbit: () => {
-            let angle = (performance.now() - this.animate.timePoints.start) / 2000;
-            this._camera.position.set(Math.cos(angle) * 150, Math.sin(angle) * 150, 0);
+        orbit: t => {
+            let angle = (t - this.animate.timePoints.start) / 2000;
+            this._camera.position.set(Math.cos(angle) * 200, Math.sin(angle) * 200, 0);
         }
     }
     #render = () => this._renderer.render(this._scene, this._camera)
@@ -334,7 +334,8 @@ Model.Bey = class extends Map {
             let area = v[3].crossVectors(v[1].clone().sub(v[0]), v[2].clone().sub(v[0])).length() / 2;
             totalArea += area;
             center.add(v[0].clone().add(v[1]).add(v[2]).multiplyScalar(area / 3));
-            moment2 += (Math.pow(v[0].x + v[1].x + v[2].x, 2) + Math.pow(v[0].z + v[1].z + v[2].z, 2)) * area / 9;
+            moment2 += area / 6 * (v[0].x * v[0].x + v[0].z * v[0].z + v[1].x * v[1].x + v[1].z * v[1].z + v[2].x * v[2].x + v[2].z * v[2].z
+                + v[0].x * v[1].x + v[0].z * v[1].z + v[1].x * v[2].x + v[1].z * v[2].z + v[2].x * v[0].x + v[2].z * v[0].z); // exact ∫r²dA over triangle
         }
         center.divideScalar(totalArea);
         return new O({name: child.name, area: totalArea, moment2, ...center});

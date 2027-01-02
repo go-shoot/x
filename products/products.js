@@ -5,20 +5,21 @@ import { FilterForm } from '../include/utilities.js';
 import Garage from '../customize/garage.js';
 import PI from 'https://aeoq.github.io/pointer-interaction.mjs';
 
-let PARTS, User = {};
+let User = {};
 const Table = () => Table.before().then(Table.display).then(Table.after);
 Object.assign(Table, {
     body: Q('tbody'),
-    async before () {
+    before () {
         Filter();
         Table.events();
-        PARTS = await DB.get.essentials();
+        return DB.get.essentials();
     },
     display: () => DB.get('product', 'beys').then(beys => Table.body.append(...beys.map(bey => new Bey(bey).Row))),
     after () {
         Q('.loading').classList.remove('loading');
         Filter.form.onchange();
         location.search ? Table.search(decodeURI(location.search.substring(1)).split(/\.|=/)) : FilterForm.count();
+        location.hash == '#ALL' && (Table.form.lang.value = 'eng') && setTimeout(() => [...Table.body.rows].forEach(tr => tr.Row.fill()), 500);
         ['acquired','marked'].forEach(w => Garage.get(w).then(beys => User[w] = beys));
     },
     
@@ -100,6 +101,7 @@ Object.assign(Table, {
             Cell.group(td, td => td?.classList.toggle(mode));
             tr = td.closest('tr');
         }
+        gtag('event', 'GARAGE');
         Garage.put(mode, tr.id, [...tr.children].reduce((obj, td) => td.matches(`[title].${mode}`) ? {...obj, [td.headers]: td.title} : obj, {}));
     },
     copy (ev, mode = Q('input[name=mode]:checked').value) {
